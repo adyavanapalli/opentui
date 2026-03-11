@@ -1,7 +1,8 @@
+import type { KeyEvent, PasteEvent } from "../lib/KeyHandler"
+import { decodePasteBytes, stripAnsiSequences } from "../lib/paste"
+import { RGBA, parseColor, type ColorInput } from "../lib/RGBA"
 import { type RenderContext } from "../types"
 import { EditBufferRenderable, type EditBufferOptions } from "./EditBufferRenderable"
-import type { KeyEvent, PasteEvent } from "../lib/KeyHandler"
-import { RGBA, parseColor, type ColorInput } from "../lib/RGBA"
 import {
   type KeyBinding as BaseKeyBinding,
   mergeKeyBindings,
@@ -256,7 +257,7 @@ export class TextareaRenderable extends EditBufferRenderable {
   }
 
   public handlePaste(event: PasteEvent): void {
-    this.insertText(event.text)
+    this.insertText(stripAnsiSequences(decodePasteBytes(event.bytes)))
   }
 
   public handleKeyPress(key: KeyEvent): boolean {
